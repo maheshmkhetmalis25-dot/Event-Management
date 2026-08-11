@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Join as Freelancer — LocalLink{% endblock %}
+{% block content %}
+<section class="formsection"><div class="container formgrid"><div><span class="eyebrow">JOIN THE DIRECTORY</span><h1>Put your skills in front of local clients.</h1><p class="lead">Create a simple public profile with your skills, city, rate and contact details.</p><img class="formimage" src="{{url_for('static',filename='images/join.svg')}}" alt="Freelancer profile"></div>
+<div class="formcard"><h2>Create freelancer profile</h2><form method="post">
+<div class="two"><label>Name<input name="name" required></label><label>City<input name="city" required></label></div>
+<label>Skills<input name="skills" required placeholder="Web Design, Figma, SEO"></label>
+<label>Hourly rate (₹)<input type="number" name="hourly_rate" min="0" step="0.01" required></label>
+<label>Bio<textarea name="bio" rows="5" required></textarea></label>
+<div class="two"><label>Email<input type="email" name="email" required></label><label>Phone<input name="phone" required></label></div>
+<button class="btn primary full">Publish my profile →</button></form></div></div></section>
+{% endblock %}

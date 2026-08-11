@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}{{freelancer.name}} — LocalLink{% endblock %}
+{% block content %}
+<section class="section"><div class="container"><a class="link" href="{{url_for('freelancers')}}">← Back to freelancers</a>
+<div class="detail"><img src="{{url_for('static',filename='images/'~freelancer.image)}}" alt="{{freelancer.name}}"><div><span class="pill">{{freelancer.city}}</span><h1>{{freelancer.name}}</h1><h3>{{freelancer.skills}}</h3><div class="rate">₹{{freelancer.hourly_rate|int}} <small>/ hour</small></div><hr><h3>About</h3><p>{{freelancer.bio}}</p><button class="btn primary contact" data-target="fc">Show contact details</button><div id="fc" class="contactbox"><a href="mailto:{{freelancer.email}}">✉ {{freelancer.email}}</a><a href="tel:{{freelancer.phone}}">☎ {{freelancer.phone}}</a></div></div></div>
+</div></section>
+{% endblock %}

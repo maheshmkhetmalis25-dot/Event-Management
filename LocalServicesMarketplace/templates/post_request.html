@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Post a Request — LocalLink{% endblock %}
+{% block content %}
+<section class="formsection"><div class="container formgrid"><div class="formcard"><h2>Post a client request</h2><p>Describe the task, budget and city so local freelancers can find you.</p><form method="post">
+<label>Request title<input name="title" required placeholder="Need a portfolio website"></label>
+<label>Task description<textarea name="task_description" rows="7" required></textarea></label>
+<div class="two"><label>Budget (₹)<input type="number" name="budget" min="0" step="0.01" required></label><label>City<input name="city" required></label></div>
+<div class="two"><label>Email<input type="email" name="contact_email" required></label><label>Phone<input name="contact_phone" required></label></div>
+<button class="btn primary full">Publish request →</button></form></div>
+<div><span class="eyebrow">POST A LOCAL GIG</span><h1>Tell local talent exactly what you need.</h1><p class="lead">A clear request, realistic budget and city are enough.</p><img class="formimage" src="{{url_for('static',filename='images/request.svg')}}" alt="Client request"></div></div></section>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}LocalLink — Local Services Marketplace{% endblock %}
+{% block content %}
+<section class="hero"><div class="container herogrid"><div>
+<span class="eyebrow">LOCAL SERVICES MARKETPLACE</span>
+<h1>Find skilled people <em>near you.</em></h1>
+<p class="lead">Discover local freelancers for your next project — or post a simple request and let the right local talent find you.</p>
+<div class="actions"><a class="btn primary" href="{{url_for('freelancers')}}">Explore freelancers →</a><a class="btn light" href="{{url_for('post_request')}}">Post a request</a></div>
+<div class="ticks">✓ Local talent &nbsp; ✓ Simple profiles &nbsp; ✓ No payments</div>
+</div><div class="heroart"><img src="{{url_for('static',filename='images/hero.jpeg')}}" alt="Local collaboration"></div></div></section>
+<section class="section"><div class="container"><div class="sectionhead"><div><span class="eyebrow">FIND YOUR FIT</span><h2>Freelancers ready to help</h2></div><a class="link" href="{{url_for('freelancers')}}">View all →</a></div>
+<div class="cards">{% for f in freelancers %}<article class="person"><img src="{{url_for('static',filename='images/'~f.image)}}" alt="{{f.name}}"><div><small>● {{f.city}}</small><h3>{{f.name}}</h3><p class="skills">{{f.skills}}</p><div class="foot"><b>₹{{f.hourly_rate|int}}/hr</b><a href="{{url_for('freelancer_detail',freelancer_id=f.id)}}">View profile →</a></div></div></article>{% endfor %}</div></div></section>
+<section class="section soft"><div class="container"><div class="sectionhead"><div><span class="eyebrow">CLIENT REQUESTS</span><h2>What people need right now</h2></div><a class="link" href="{{url_for('client_requests')}}">View all →</a></div>
+<div class="requestgrid">{% for r in requests %}<article class="request"><div class="rhead"><span>{{r.city}}</span><b>₹{{r.budget|int}}</b></div><h3>{{r.title}}</h3><p>{{r.task_description[:150]}}{% if r.task_description|length>150 %}…{% endif %}</p><a class="link" href="{{url_for('request_detail',request_id=r.id)}}">See request →</a></article>{% endfor %}</div></div></section>
+<section class="cta"><div class="container"><h2>Have a skill? Need a hand?</h2><p>Create a profile or post exactly what you need.</p><div class="actions"><a class="btn dark" href="{{url_for('join_as_freelancer')}}">Create profile</a><a class="btn outline" href="{{url_for('post_request')}}">Post request</a></div></div></section>
+{% endblock %}

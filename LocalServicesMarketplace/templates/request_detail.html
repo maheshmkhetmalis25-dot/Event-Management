@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}{{request.title}} — LocalLink{% endblock %}
+{% block content %}
+<section class="section"><div class="container narrow"><a class="link" href="{{url_for('client_requests')}}">← Back to requests</a><article class="requestdetail"><div class="rhead"><span>{{request.city}}</span><b>₹{{request.budget|int}} budget</b></div><h1>{{request.title}}</h1><h3>Task description</h3><p>{{request.task_description}}</p><hr><button class="btn primary contact" data-target="rc">Show client contact</button><div id="rc" class="contactbox"><a href="mailto:{{request.contact_email}}">✉ {{request.contact_email}}</a><a href="tel:{{request.contact_phone}}">☎ {{request.contact_phone}}</a></div></article></div></section>
+{% endblock %}

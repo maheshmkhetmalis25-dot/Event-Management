@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Browse Requests — LocalLink{% endblock %}
+{% block content %}
+<section class="pagehero"><div class="container"><span class="eyebrow">CLIENT REQUESTS</span><h1>Projects that need local skills.</h1><p>Browse simple requests posted by clients.</p></div></section>
+<section class="section"><div class="container">
+<form class="filters"><input name="keyword" value="{{keyword}}" placeholder="Keyword e.g. website"><input name="city" value="{{city}}" placeholder="City"><input type="number" name="min_budget" value="{{min_budget}}" placeholder="Min budget"><input type="number" name="max_budget" value="{{max_budget}}" placeholder="Max budget"><button class="btn primary">Search</button><a href="{{url_for('client_requests')}}">Clear</a></form>
+<p class="count"><b>{{requests|length}}</b> request(s) found</p>
+<div class="requestgrid">{% for r in requests %}<article class="request"><div class="rhead"><span>{{r.city}}</span><b>₹{{r.budget|int}}</b></div><h3>{{r.title}}</h3><p>{{r.task_description}}</p><a class="btn dark small" href="{{url_for('request_detail',request_id=r.id)}}">View request</a></article>{% else %}<div class="empty">No requests match your filters.</div>{% endfor %}</div>
+</div></section>
+{% endblock %}

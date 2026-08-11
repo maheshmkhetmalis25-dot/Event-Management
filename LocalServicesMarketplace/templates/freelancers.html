@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Find Freelancers — LocalLink{% endblock %}
+{% block content %}
+<section class="pagehero"><div class="container"><span class="eyebrow">FREELANCER DIRECTORY</span><h1>Find the right local talent.</h1><p>Search by skill, city and hourly rate.</p></div></section>
+<section class="section"><div class="container">
+<form class="filters"><input name="skill" value="{{skill}}" placeholder="Skill e.g. design"><input name="city" value="{{city}}" placeholder="City e.g. Pune"><input type="number" name="min_rate" value="{{min_rate}}" placeholder="Min ₹/hr"><input type="number" name="max_rate" value="{{max_rate}}" placeholder="Max ₹/hr"><button class="btn primary">Search</button><a href="{{url_for('freelancers')}}">Clear</a></form>
+<p class="count"><b>{{freelancers|length}}</b> freelancer(s) found</p>
+<div class="cards">{% for f in freelancers %}<article class="person"><img src="{{url_for('static',filename='images/'~f.image)}}" alt="{{f.name}}"><div><small>● {{f.city}}</small><h3>{{f.name}}</h3><p class="skills">{{f.skills}}</p><p>{{f.bio}}</p><div class="foot"><b>₹{{f.hourly_rate|int}}/hr</b><a href="{{url_for('freelancer_detail',freelancer_id=f.id)}}">View profile →</a></div></div></article>{% else %}<div class="empty">No freelancers match your filters.</div>{% endfor %}</div>
+</div></section>
+{% endblock %}
